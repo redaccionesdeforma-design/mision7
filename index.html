@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 Misión Escudo sobre Ruedas: El Secreto de los Vehículos Seguros</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #111111; color: #E5E7EB; }
+    h1, h2, h3, .font-title { font-family: 'Orbitron', sans-serif; }
+    .theme-text-orange { color: #F97316; text-shadow: 0 0 10px rgba(249,115,22,.7); }
+    .theme-box { border: 2px solid #4B5563; box-shadow: 0 0 15px rgba(249,115,22,.2), inset 0 0 8px rgba(75,85,99,.5); background: rgba(20,20,20,.6); backdrop-filter: blur(10px); }
+    .theme-button { border: 2px solid; transition: all .3s ease; text-shadow: 0 0 2px currentColor; }
+    .theme-button-primary { border-color:#F97316; color:#FDBA74; background:transparent; box-shadow:0 0 5px #F97316, inset 0 0 5px rgba(249,115,22,.3); }
+    .theme-button-primary:hover { background:#F97316; color:#111; box-shadow:0 0 20px #F97316; }
+    .theme-button-secondary { border-color:#9CA3AF; color:#E5E7EB; box-shadow:0 0 5px #9CA3AF, inset 0 0 5px rgba(156,163,175,.2); }
+    .theme-button-secondary:hover { background:#9CA3AF; color:#111; box-shadow:0 0 20px #9CA3AF; }
+    .option-item { border: 2px solid #4B5563; background: rgba(40,40,40,.5); transition: all .2s; }
+    .option-item:hover, .option-item.selected { border-color:#F97316; background: rgba(249,115,22,.2); box-shadow: 0 0 10px #F97316; }
+    .progress-bar-inner { transition: all .5s ease-in-out; text-shadow: 0 0 4px rgba(0,0,0,0.8); }
+    .timer-bar-inner { transition: all 1s linear; animation: pulse-orange 2s infinite; }
+    @keyframes pulse-orange { 0%{ box-shadow:0 0 3px #F97316 } 50%{ box-shadow:0 0 10px #F97316 } 100%{ box-shadow:0 0 3px #F97316 } }
+    .option-item:focus, .theme-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(249,115,22,.6); border-color: #F97316; }
+    .pulsing-badge { animation: pulse-badge 2s infinite ease-in-out; }
+    @keyframes pulse-badge { 
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(252, 211, 77, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(251, 191, 36, 1)); }
+    }
+    .theme-select {
+        background-color: #1f2937;
+        border: 2px solid #4b5563;
+        color: #e5e7eb;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em 1em;
+        padding-right: 2.5rem;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 sm:p-4">
+  <div id="game-container" class="w-full max-w-4xl mx-auto">
+    <!-- Pantalla inicial -->
+    <div id="start-screen" class="text-center">
+      <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial y Equipares" class="mx-auto mb-6 h-20" />
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-500 mb-2 theme-text-orange">🌟 Misión: Escudo sobre Ruedas</h1>
+      <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-4 font-title">El Secreto de los Vehículos Seguros</h2>
+      <div class="theme-box p-4 sm:p-6 rounded-2xl">
+        <p class="text-sm sm:text-base text-gray-200 mb-2">En tu comunidad, muchos vehículos circulan como cáscaras vacías, sin la protección necesaria para salvaguardar vidas. La falta de conocimiento sobre seguridad activa y pasiva es un riesgo latente.</p>
+        <p class="text-sm sm:text-base text-amber-200 font-medium mb-6">Tu misión es superar 10 retos para convertirte en un/a experto/a en vehículos seguros. Aprenderás a identificar, exigir y promover la tecnología que transforma un simple auto en un verdadero escudo protector.</p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button onclick="startGame()" class="theme-button theme-button-primary font-bold py-3 px-6 sm:px-8 rounded-lg text-base sm:text-lg uppercase font-title">Aceptar Misión</button>
+          <button onclick="toggleFullScreen()" class="sm:hidden theme-button theme-button-secondary font-bold py-3 px-6 rounded-lg text-base uppercase font-title flex items-center justify-center gap-2">
+            <i class="ph ph-arrows-out"></i>
+            Pantalla Completa
+          </button>
+        </div>
+        <p class="sm:hidden mt-2 text-xs text-gray-400">Sugerencia: activa <b>pantalla completa</b> para una mejor experiencia.</p>
+      </div>
+    </div>
+
+    <!-- Juego principal -->
+    <div id="main-game" class="hidden">
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full items-start">
+        
+        <!-- Bars Container -->
+        <div class="w-full sm:w-auto flex flex-row gap-4 items-start shrink-0">
+          <!-- Progress Bar -->
+          <div class="relative w-full sm:w-8 h-8 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="progress-bar" class="absolute bottom-0 left-0 bg-gradient-to-r sm:bg-gradient-to-t from-orange-500 to-amber-500 progress-bar-inner flex items-center justify-center text-white font-bold text-xs font-title" style="width: 0%; height: 0%;">
+              <!-- Text content is set by JS -->
+            </div>
+          </div>
+          <!-- Timer Bar -->
+          <div class="relative w-full sm:w-4 h-4 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="timer-bar" class="absolute bottom-0 left-0 w-full bg-gradient-to-r sm:bg-gradient-to-t from-amber-400 to-orange-500 rounded-full timer-bar-inner" style="width: 100%; height: 100%;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Content Wrapper -->
+        <div class="flex-grow w-full">
+          <div id="game-content" class="theme-box p-4 rounded-2xl relative h-full">
+            <button id="fullscreen-btn" onclick="toggleFullScreen()" class="sm:hidden absolute top-2 right-2 text-gray-400 hover:text-white transition-colors z-20" aria-label="Pantalla completa">
+              <i class="ph ph-arrows-out text-2xl"></i>
+            </button>
+            <div class="flex justify-between items-start mb-2">
+              <h2 id="puzzle-title" class="text-xl sm:text-2xl font-bold text-orange-400 flex items-center gap-3"></h2>
+            </div>
+            <div id="puzzle-content" class="min-h-[280px] sm:min-h-[320px]"></div>
+            <div id="navigation-buttons" class="mt-4 flex justify-end items-center"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pantalla final -->
+    <div id="win-screen" class="hidden text-center relative">
+        <canvas id="win-confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-400 mb-2 theme-text-orange">¡Misión Cumplida!</h1>
+        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-4 font-title">Escudo sobre Ruedas: El Secreto de los Vehículos Seguros</h2>
+        <div class="theme-box p-4 sm:p-8 rounded-2xl">
+            <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial y Equipares" class="mx-auto mb-6 h-16" />
+            <div class="flex flex-col md:flex-row justify-center items-center gap-x-6 gap-y-4 mb-6">
+                 <svg class="w-24 h-24 sm:w-32 sm:h-32 pulsing-badge flex-shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M50 10 L90 35 L90 75 L50 95 L10 75 L10 35 Z" fill="url(#shield-metal)"/>
+                  <path d="M50 10 L90 35 L90 75 L50 95 L10 75 L10 35 Z" stroke="url(#shield-border)" stroke-width="3"/>
+                  <circle cx="50" cy="55" r="22" fill="url(#shield-center)"/>
+                  <path d="M40 55 C40 49.477 44.477 45 50 45 C55.523 45 60 49.477 60 55 C60 60.523 55.523 65 50 65" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M50 33 V 45" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="shield-metal" x1="50" y1="10" x2="50" y2="95" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#D1D5DB"/>
+                      <stop offset="1" stop-color="#6B7280"/>
+                    </linearGradient>
+                    <linearGradient id="shield-border" x1="50" y1="10" x2="50" y2="95" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F9FAFB"/>
+                      <stop offset="1" stop-color="#9CA3AF"/>
+                    </linearGradient>
+                    <radialGradient id="shield-center" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 55) rotate(90) scale(22)">
+                      <stop stop-color="#F97316"/>
+                      <stop offset="1" stop-color="#D97706"/>
+                    </radialGradient>
+                  </defs>
+                </svg>
+                <div class="text-center md:text-left">
+                    <p class="text-base sm:text-lg text-amber-300 font-title mb-1">Insignia Obtenida:</p>
+                    <h3 class="text-xl sm:text-2xl text-white font-bold font-title">Guardián/a del Escudo Vial</h3>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg text-amber-100 mb-4">¡Felicidades! Ahora conoces los secretos de la seguridad vehicular. Tienes el poder de elegir, exigir y promover vehículos que sean verdaderos escudos protectores en las vías.</p>
+        </div>
+        <button onclick="restartGame()" class="theme-button theme-button-secondary font-bold py-3 px-8 rounded-lg text-lg sm:text-xl uppercase mt-8 font-title">Jugar de Nuevo</button>
+    </div>
+  </div>
+
+  <script>
+  /* =========================
+     UTILS
+   ========================= */
+  function shuffle(array) {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex != 0) {
+      randomIndex = Math.floor(Math.random() * currentIndex);
+      currentIndex--;
+      [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+    return array;
+  }
+
+  /* =========================
+     CONFIG & BANCO DE RETOS
+   ========================= */
+  const puzzles = [
+    { type:'single-choice', icon:'ph-shield-check-fill',
+      context: 'Estás explicando los conceptos básicos de seguridad a un grupo de nuevos conductores/as.',
+      question:'¿Cuál de estos sistemas es un ejemplo de SEGURIDAD PASIVA?',
+      options:['Frenos ABS (Antiloqueo)','Control de Estabilidad (ESC)','Cinturón de seguridad','Sensores de punto ciego'],
+      correct:2,
+      feedbackCorrect:'¡Correcto! La seguridad pasiva actúa para protegerte cuando el siniestro ya es inevitable.',
+      feedbackIncorrect:'Recuerda: la seguridad activa previene, la pasiva protege durante el impacto.'
+    },
+    { type:'single-choice', icon:'ph-car-fill',
+      context: 'Un amigo tuyo va a comprar un carro usado y te pide consejo.',
+      question:'¿Por qué es crucial revisar el estado de las llantas y su labrado?',
+      options:['Porque las llantas lisas se ven más deportivas.','Porque el labrado asegura la adherencia al asfalto, sobre todo en lluvia.','Porque reduce el consumo de gasolina.','Porque es un requisito para tener el SOAT.'],
+      correct:1,
+      feedbackCorrect:'¡Excelente! Las llantas son el único contacto con la vía; su buen estado es innegociable.',
+      feedbackIncorrect:'El labrado de las llantas es vital para el agarre y la capacidad de frenado, no por estética.'
+    },
+    { type: 'dropdown-matching', icon: 'ph-puzzle-piece-fill',
+      context: 'Estás en un taller mecánico explicando el funcionamiento de varios sistemas.',
+      question: 'Relaciona cada sistema de seguridad activa con su función principal:',
+      stems: ['Frenos ABS', 'Control de Estabilidad (ESC)', 'Asistente de arranque en pendiente'],
+      options: ['Evita que las ruedas se bloqueen en una frenada brusca.', 'Previene derrapes corrigiendo la trayectoria del vehículo.', 'Impide que el auto ruede hacia atrás al iniciar la marcha en una cuesta.'],
+      correct: {0:0, 1:1, 2:2}, 
+      feedbackCorrect: '¡Muy bien! Conocer cada sistema te permite entender cómo el vehículo te ayuda a evitar un siniestro.',
+      feedbackIncorrect: 'Analiza la acción específica que realiza cada sistema para prevenir la pérdida de control.'
+    },
+    { type:'multiple-choice', icon:'ph-brain-fill',
+      context: 'En una feria automotriz, un vendedor resalta las características de un nuevo modelo.',
+      question:'¿Cuáles de los siguientes son Sistemas Avanzados de Asistencia al Conductor (ADAS)?',
+      options:['Frenado Autónomo de Emergencia (AEB)','Radio con pantalla táctil','Asistente de mantenimiento de carril','Luces exploradoras de lujo'],
+      correct:[0,2],
+      feedbackCorrect:'¡Genial! Reconoces las tecnologías que actúan como un copiloto inteligente para prevenir siniestros.',
+      feedbackIncorrect:'Los sistemas ADAS asisten activamente la conducción para evitar un choque, no son elementos de confort.'
+    },
+    { type:'single-choice', icon:'ph-star-fill',
+      context: 'Ves una noticia sobre un vehículo popular en Colombia que obtuvo cero estrellas en las pruebas de Latin NCAP.',
+      question:'¿Qué significa una calificación de cero estrellas de Latin NCAP?',
+      options:['Que el vehículo es el más económico del mercado.','Que el vehículo no tiene un buen sistema de sonido.','Que el nivel de protección para los/las ocupantes en un choque es prácticamente nulo.','Que el vehículo no cumple con la norma de emisiones de gases.'],
+      correct:2,
+      feedbackCorrect:'¡Exacto! Las estrellas de Latin NCAP son un indicador directo de qué tan bien te protege un vehículo en un siniestro.',
+      feedbackIncorrect:'La calificación de estrellas de Latin NCAP se enfoca exclusivamente en la seguridad de los ocupantes.'
+    },
+    { type:'single-choice', icon:'ph-wrench-fill',
+      context: 'Estás planeando el mantenimiento de tu vehículo.',
+      question:'¿Cuál es la diferencia entre mantenimiento preventivo y correctivo?',
+      options:['Preventivo es lavar el carro; correctivo es cambiar el aceite.','Preventivo es anticiparse a la falla; correctivo es reparar algo que ya se dañó.','Preventivo es para carros nuevos; correctivo es para carros viejos.','No hay ninguna diferencia real.'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! Actuar preventivamente no solo es más seguro, sino también más económico a largo plazo.',
+      feedbackIncorrect:'"Prevenir" significa actuar antes de la falla. "Corregir" significa actuar después.'
+    },
+    { type:'numbered-ordering', icon:'ph-list-numbers-fill',
+      context: 'Ocurre un siniestro. Varios sistemas de seguridad pasiva se activan en una secuencia específica.',
+      question:'Ordena la secuencia de activación de los sistemas de seguridad pasiva en un choque frontal:',
+      items:['El airbag se despliega para amortiguar el impacto.','El cinturón de seguridad retiene al ocupante en su asiento.','La carrocería se deforma de manera programada para absorber energía.','El apoyacabezas evita el latigazo cervical.'],
+      correct: {0:3, 1:2, 2:1, 3:4},
+      feedbackCorrect:'¡Excelente! Entender esta secuencia demuestra un conocimiento profundo de cómo el vehículo te protege.',
+      feedbackIncorrect:'Piensa en el orden de los eventos desde el primer contacto hasta que el cuerpo se detiene.'
+    },
+    { type:'multiple-choice', icon:'ph-file-text-fill',
+      context: 'Como líder comunitario, explicas a un grupo de compradores/as los elementos básicos que deben exigir.',
+      question:'En un vehículo nuevo en Colombia, ¿qué elementos de seguridad son un buen punto de partida para exigir?',
+      options:['Al menos 6 Airbags (frontales, laterales y de cortina)','Control de Estabilidad (ESC)','Anclajes ISOFIX para sillas infantiles','Rines de lujo'],
+      correct:[0,1,2],
+      feedbackCorrect:'¡Muy bien! Fomentas una compra informada que va más allá de la norma mínima, buscando una protección integral.',
+      feedbackIncorrect:'Revisa los elementos que protegen activamente (ESC) y pasivamente (Airbags, ISOFIX) de forma integral.'
+    },
+    { type:'single-choice', icon:'ph-bug-droid-fill',
+      context: 'Se debate sobre los riesgos de los vehículos modernos y conectados.',
+      question:'¿A qué se refiere la regulación UN R155 en el contexto de la seguridad vehicular?',
+      options:['A la eficiencia del consumo de combustible.','A los estándares de ciberseguridad para proteger al vehículo de hackeos.','Al color que deben tener las luces de freno.','Al nivel de ruido máximo que puede emitir un motor.'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! En el futuro, proteger el software del vehículo será tan importante como revisar los frenos.',
+      feedbackIncorrect:'La R155 se enfoca en un riesgo moderno: la seguridad digital del vehículo.'
+    },
+    { type:'single-choice', icon:'ph-person-fill',
+      context: 'Un estudio revela que algunos conductores/as confían demasiado en los sistemas ADAS.',
+      question:'¿Cuál es el mayor riesgo del exceso de confianza en la tecnología de asistencia a la conducción?',
+      options:['Que los sistemas se desgasten más rápido.','Que el/la conductor/a deje de prestar atención, creyendo que el carro lo hará todo.','Que el vehículo consuma más batería.','Que la tecnología deje de recibir actualizaciones.'],
+      correct:1,
+      feedbackCorrect:'¡Exacto! La tecnología es una asistencia, no un reemplazo de la responsabilidad del conductor/a.',
+      feedbackIncorrect:'El principal riesgo no es técnico, sino de comportamiento humano.'
+    }
+  ];
+
+  let state = { index: 0, solved: new Array(puzzles.length).fill(false), selected: [], soundReady: false, verifying: false };
+
+  const UI = {
+    startScreen: document.getElementById('start-screen'),
+    mainGame: document.getElementById('main-game'),
+    winScreen: document.getElementById('win-screen'),
+    puzzleTitle: document.getElementById('puzzle-title'),
+    puzzleContent: document.getElementById('puzzle-content'),
+    progressBar: document.getElementById('progress-bar'),
+    timerBar: document.getElementById('timer-bar'),
+    navButtons: document.getElementById('navigation-buttons'),
+    gameCard: document.getElementById('game-content')
+  };
+
+  const TIMER_DURATION = 45; 
+  let timerInterval = null;
+
+  let sounds;
+  function initAudio(){
+    if (state.soundReady) return;
+    sounds = {
+      click: new Tone.MembraneSynth().toDestination(),
+      correct: new Tone.Synth({ oscillator:{ type:'sine' }, envelope:{ attack:0.005, decay:0.1, sustain:0.3, release:1 }}).toDestination(),
+      incorrect: new Tone.Synth({ oscillator:{ type:'square' }, envelope:{ attack:0.01, decay:0.2, sustain:0.1, release:0.5 }}).toDestination(),
+      tick: new Tone.Synth({ oscillator:{ type:'triangle' }, volume:-20, envelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 }}).toDestination(),
+      win: new Tone.PolySynth(Tone.Synth, { volume: -8, envelope: { attack: 0.01, decay: 0.5, sustain: 0.2, release: 0.5 } }).toDestination(),
+      applause: new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.005, decay: 0.3, sustain: 0.1, release: 0.5 }, volume: -10 }).toDestination()
+    };
+    state.soundReady = true;
+  }
+  function play(name){
+    if (!state.soundReady || !sounds) return;
+    try {
+      if (name === 'win') {
+        sounds.win.triggerAttackRelease(["C4", "E4", "G4", "C5"], "1s", Tone.now());
+        return;
+      }
+      if (name === 'applause') {
+          sounds.applause.triggerAttackRelease("0.8s", Tone.now());
+          setTimeout(() => sounds.applause.triggerAttackRelease("0.8s", Tone.now() + 0.2), 200);
+          setTimeout(() => sounds.applause.triggerAttackRelease("0.8s", Tone.now() + 0.4), 400);
+          return;
+      }
+      const map = { click:['C1','8n'], correct:['C5','8n'], incorrect:['F3','8n'], tick:['C4','16n'] };
+      sounds[name]?.triggerAttackRelease(...map[name]);
+    } catch (e) { console.error("Sound error:", e); }
+  }
+
+  async function startGame(){
+    try { await Tone.start(); } catch(e){}
+    initAudio();
+    play('click');
+    UI.startScreen.classList.add('hidden');
+    UI.mainGame.classList.remove('hidden');
+    UI.gameCard.classList.add('relative');
+    loadPuzzle(state.index);
+  }
+  function restartGame(){
+    play('click');
+    clearInterval(timerInterval);
+    state = { index:0, solved:new Array(puzzles.length).fill(false), selected:[], soundReady:true, verifying:false };
+    UI.winScreen.classList.add('hidden');
+    UI.startScreen.classList.remove('hidden');
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const solvedCount = state.solved.filter(Boolean).length;
+    const pct = Math.round((solvedCount / puzzles.length) * 100);
+    UI.progressBar.style.width = pct + '%';
+    UI.progressBar.style.height = pct + '%';
+    UI.progressBar.textContent = pct + '%';
+  }
+
+  function loadPuzzle(i){
+    clearInterval(timerInterval);
+    state.selected = [];
+    state.verifying = false;
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    updateProgress();
+    const p = puzzles[i];
+    UI.puzzleTitle.innerHTML = `<i class="ph ${p.icon} text-2xl sm:text-3xl" aria-hidden="true"></i><span class="font-title" aria-live="polite">🔹 Reto ${i+1} de ${puzzles.length}</span>`;
+    
+    let contextHtml = p.context ? `<p class="text-xs sm:text-sm text-gray-400 mb-2">${p.context}</p>` : '';
+    let questionHtml = `<p class="text-base sm:text-lg mb-4 text-gray-200">${p.question}</p>`;
+    let html = contextHtml + questionHtml;
+    
+    let instruction = '';
+    if (p.type==='multiple-choice') instruction='(Selecciona <b>varias respuestas</b>)';
+    else if (p.type==='single-choice') instruction='(Selecciona <b>una respuesta</b>)';
+    else if (p.type==='numbered-ordering') instruction='(<b>Asigna un número</b> a cada fase para ordenarlas)';
+    else if (p.type==='dropdown-matching') instruction='(<b>Selecciona</b> la opción correcta para cada caso)';
+    html += `<p class="text-xs text-amber-300 bg-gray-900/50 p-2 rounded-md mb-4">${instruction}</p>`;
+
+    if (p.type==='multiple-choice' || p.type==='single-choice'){
+      html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3" role="listbox">';
+      const shuffledOptions = p.options.map((value, originalIndex) => ({ value, originalIndex }));
+      shuffle(shuffledOptions);
+      shuffledOptions.forEach(({ value, originalIndex })=>{
+        html += `<div tabindex="0" role="option" aria-selected="false" data-original-index="${originalIndex}" onclick="toggleSelect(this, ${originalIndex}, '${p.type}')" onkeydown="handleOptionKey(event, this, ${originalIndex}, '${p.type}')" class="option-item p-3 rounded-lg cursor-pointer flex items-center gap-3 text-sm"><i class="ph ph-caret-right text-orange-400 text-lg"></i> <div>${value}</div></div>`;
+      });
+      html += '</div>';
+    } else if (p.type === 'numbered-ordering') {
+        html += '<div class="space-y-3">';
+        const numItems = p.items.length;
+        const shuffledItems = p.items.map((value, originalIndex) => ({ value, originalIndex }));
+        shuffle(shuffledItems);
+        shuffledItems.forEach(({ value, originalIndex }) => {
+            let optionsHtml = '';
+            for(let j = 1; j <= numItems; j++) {
+                optionsHtml += `<option value="${j}">${j}</option>`;
+            }
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="order-select-${originalIndex}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${value}</label>
+                    <select id="order-select-${originalIndex}" data-original-index="${originalIndex}" onchange="checkOrderingDropdowns()" class="theme-select p-2 rounded-lg w-full sm:w-24 text-sm">
+                        <option value="">Pos.</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    } else if (p.type === 'dropdown-matching') {
+        html += '<div class="space-y-3">';
+        const shuffledOptions = p.options.map((value, originalIndex) => ({ value, originalIndex }));
+        shuffle(shuffledOptions);
+        p.stems.forEach((stem, index) => {
+            let optionsHtml = shuffledOptions.map(({ value, originalIndex }) => `<option value="${originalIndex}">${value}</option>`).join('');
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="select-${index}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${stem}</label>
+                    <select id="select-${index}" data-stem-index="${index}" onchange="checkDropdowns()" class="theme-select p-2 rounded-lg w-full sm:w-auto text-sm">
+                        <option value="">Selecciona...</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    }
+
+    UI.puzzleContent.innerHTML = html;
+    const verify = `<button id="verifyBtn" onclick="checkAnswer()" class="theme-button theme-button-primary font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-lg uppercase font-title opacity-50 pointer-events-none text-sm sm:text-base" aria-disabled="true">Verificar</button>`;
+    UI.navButtons.innerHTML = verify;
+    startTimer();
+  }
+
+  function nextChallenge(){
+    play('click');
+    state.index++;
+    if (state.index < puzzles.length){
+      loadPuzzle(state.index);
+    } else {
+      updateProgress();
+      UI.mainGame.classList.add('hidden');
+      UI.winScreen.classList.remove('hidden');
+      play('win');
+      play('applause');
+      const canvas = document.getElementById('win-confetti-canvas');
+      if(canvas) launchConfetti(canvas, { duration: 3000, particles: 200 });
+    }
+  }
+
+  function startTimer(){
+    clearInterval(timerInterval);
+    let timeLeft = TIMER_DURATION;
+    UI.timerBar.style.width = '100%';
+    UI.timerBar.style.height = '100%';
+    timerInterval = setInterval(()=>{
+      timeLeft--;
+      const pct = Math.max(0, (timeLeft / TIMER_DURATION) * 100);
+      UI.timerBar.style.width = pct + '%';
+      UI.timerBar.style.height = pct + '%';
+      if (timeLeft < 5) play('tick');
+      if (timeLeft <= 0){ clearInterval(timerInterval); timeUp(); }
+    }, 1000);
+  }
+  function timeUp(){
+    play('incorrect');
+    showOverlayFeedback('El pulso vital se agotó. ¡Pero en la movilidad segura, siempre hay una nueva oportunidad!', false, true);
+  }
+
+  function setVerifyEnabled(enabled){
+    const btn = document.getElementById('verifyBtn');
+    if (!btn) return;
+    if (enabled){ btn.classList.remove('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','false'); }
+    else { btn.classList.add('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','true'); }
+  }
+  
+  function handleOptionKey(e, el, origIdx, type){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggleSelect(el, origIdx, type); } }
+  
+  function toggleSelect(el, origIdx, type){
+    play('click');
+    if (type==='single-choice'){
+      document.querySelectorAll('#puzzle-content .option-item.selected').forEach(n=> n.classList.remove('selected'));
+      el.classList.add('selected'); state.selected = [origIdx];
+    } else {
+      el.classList.toggle('selected');
+      state.selected = Array.from(document.querySelectorAll('#puzzle-content .option-item.selected')).map(n => parseInt(n.dataset.originalIndex));
+    }
+    setVerifyEnabled(state.selected.length>0);
+  }
+
+  function checkDropdowns() {
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+  function checkOrderingDropdowns() {
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+
+  function checkAnswer(){
+    if (state.verifying) return; state.verifying = true; play('click');
+    const p = puzzles[state.index];
+    let ok = false;
+    if (p.type==='single-choice'){
+      ok = state.selected.length===1 && state.selected[0]===p.correct;
+    } else if (p.type==='multiple-choice'){
+      ok = p.correct.length===state.selected.length && p.correct.every(v=>state.selected.includes(v));
+    } else if (p.type === 'numbered-ordering') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        const selectedValues = Array.from(selects).map(s => s.value);
+        const hasDuplicates = new Set(selectedValues).size !== selectedValues.length;
+        if (hasDuplicates || selectedValues.includes("")) {
+            ok = false;
+        } else {
+            ok = Array.from(selects).every(select => {
+                const originalIndex = parseInt(select.dataset.originalIndex);
+                const selectedPosition = parseInt(select.value);
+                return p.correct[originalIndex] === selectedPosition;
+            });
+        }
+    } else if (p.type === 'dropdown-matching') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        ok = Array.from(selects).every(select => {
+            const stemIndex = parseInt(select.dataset.stemIndex);
+            return parseInt(select.value) === p.correct[stemIndex];
+        });
+    }
+    const feedbackText = ok ? p.feedbackCorrect : p.feedbackIncorrect;
+    showOverlayFeedback(feedbackText, ok);
+    if (ok){ play('correct'); state.solved[state.index] = true; updateProgress(); }
+    else { play('incorrect'); }
+  }
+
+  function showOverlayFeedback(text, isCorrect, timeOut=false){
+    clearInterval(timerInterval);
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    const color = isCorrect ? 'green' : 'red';
+    const icon  = isCorrect ? '🎯' : (timeOut ? '⏰' : '⚠️');
+    const title = isCorrect ? '¡ACERTADO!' : (timeOut ? '¡TIEMPO AGOTADO!' : 'REINTÉNTALO');
+    const wrapper = document.createElement('div');
+    wrapper.id = 'feedback-overlay';
+    wrapper.className = 'absolute inset-0 z-10 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+    wrapper.innerHTML = `
+      <div class="relative w-full max-w-xl"><div class="absolute -inset-0.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 rounded-3xl blur opacity-40"></div>
+        <div class="theme-box relative p-4 sm:p-6 rounded-3xl border-${color}-500 text-center">
+          <div class="text-3xl sm:text-4xl mb-2">${icon}</div><h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold font-title text-${color}-400 tracking-wide">${title}</h3>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-amber-100">${text}</p>
+          <div class="mt-5 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+            ${isCorrect
+              ? '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="nextChallenge()">Siguiente &rarr;</button>'
+              : '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="loadPuzzle(state.index)">Reintentar</button>'}
+          </div>
+          <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+        </div></div>`;
+    UI.gameCard.appendChild(wrapper);
+    UI.navButtons.innerHTML = '';
+    if (isCorrect) launchConfetti(wrapper.querySelector('#confetti-canvas'));
+  }
+
+  function toggleFullScreen(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(err => console.log(err.message));
+    else document.exitFullscreen();
+  }
+  document.addEventListener('fullscreenchange', ()=>{
+    const icon = document.querySelector('#fullscreen-btn i');
+    if (!icon) return;
+    icon.classList.toggle('ph-arrows-out', !document.fullscreenElement);
+    icon.classList.toggle('ph-arrows-in', !!document.fullscreenElement);
+  });
+
+  function launchConfetti(canvas, { duration = 1200, particles = 120 } = {}) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d'), D = devicePixelRatio;
+      canvas.width = canvas.offsetWidth * D;
+      canvas.height = canvas.offsetHeight * D;
+      const p = Array.from({ length: particles }, () => ({
+          x: Math.random() * canvas.width,
+          y: -Math.random() * canvas.height * 0.3,
+          s: (Math.random() * 3 + 2) * D,
+          c: 'hsl(' + Math.random() * 360 + ',90%,65%)',
+          vx: (Math.random() - .5) * 4 * D,
+          vy: (Math.random() * 2 + 2) * D,
+          r: Math.random() * Math.PI * 2,
+          vr: (Math.random() - .5) * .2
+      }));
+      let start, raf = requestAnimationFrame(function step(ts) {
+          if (!start) start = ts;
+          if (ts - start > duration) return cancelAnimationFrame(raf);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          p.forEach(i => {
+              i.x += i.vx; i.y += i.vy; i.r += i.vr;
+              if (i.y > canvas.height) { i.y = -10; i.x = Math.random() * canvas.width }
+              ctx.save(); ctx.translate(i.x, i.y); ctx.rotate(i.r); ctx.fillStyle = i.c; ctx.fillRect(-i.s / 2, -i.s / 2, i.s, i.s * .6); ctx.restore();
+          });
+          raf = requestAnimationFrame(step);
+      });
+  }
+
+  window.startGame = startGame;
+  window.restartGame = restartGame;
+  window.nextChallenge = nextChallenge;
+  window.toggleSelect = toggleSelect;
+  window.checkAnswer = checkAnswer;
+  window.handleOptionKey = handleOptionKey;
+  window.loadPuzzle = loadPuzzle;
+  window.toggleFullScreen = toggleFullScreen;
+  window.checkDropdowns = checkDropdowns;
+  window.checkOrderingDropdowns = checkOrderingDropdowns;
+  </script>
+</body>
+</html>
+
